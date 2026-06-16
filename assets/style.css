@@ -666,6 +666,51 @@ button { font-family: inherit; cursor: pointer; }
   margin: 16px 0;
 }
 
+/* ---------- 가이드 글 ---------- */
+.guide-article .crumb {
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+}
+
+.guide-article .crumb a { color: var(--accent-deep); font-weight: 600; }
+.guide-article .crumb a:hover { text-decoration: underline; }
+
+.guide-article h1 { line-height: 1.4; }
+
+.guide-article h2 {
+  font-family: var(--font-doc);
+  font-size: 21px;
+}
+
+.guide-article ol { display: flex; flex-direction: column; gap: 6px; }
+
+.guide-article .legal-box ul { margin-bottom: 0; }
+.guide-article .legal-box li { margin-bottom: 6px; }
+.guide-article .legal-box li:last-child { margin-bottom: 0; }
+
+.cta-box {
+  margin-top: 40px;
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  text-align: center;
+  color: #fff;
+}
+
+.cta-box strong {
+  display: block;
+  font-family: var(--font-doc);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.cta-box p { color: var(--navy-text) !important; font-size: 14.5px; max-width: 480px; margin: 0 auto 24px !important; }
+.cta-box .btn-primary { background: #fff; color: var(--ink); box-shadow: none; }
+.cta-box .btn-primary:hover { background: var(--paper-deep); }
+
 /* ============================================
    에러 페이지 (404.html)
    ============================================ */
@@ -992,6 +1037,65 @@ button { font-family: inherit; cursor: pointer; }
 
 .next-steps strong { display: block; margin-bottom: 8px; color: var(--ink); }
 .next-steps ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- 예시 문구 (내용증명 샘플) ---------- */
+.sample-letter {
+  margin: 16px 0 8px;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 26px;
+}
+
+.sample-letter .sample-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-deep);
+  background: var(--paper-deep);
+  border-radius: 6px;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+}
+
+.sample-letter pre {
+  font-family: var(--font-doc);
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  margin: 0;
+}
+
+.sample-letter .sample-foot {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+  line-height: 1.7;
+}
+
+/* ---------- 함께 읽으면 좋은 가이드 ---------- */
+.related-guides {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.related-guides a {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.related-guides a:hover { border-color: var(--accent); transform: translateY(-1px); }
+.related-guides .rg-cat { font-size: 12px; font-weight: 700; color: var(--accent-deep); }
+.related-guides .rg-title { display: block; margin-top: 4px; font-weight: 600; color: var(--ink); }
 
 /* ---------- 모바일 ---------- */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
