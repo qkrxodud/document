@@ -3,3 +3,9 @@
 .DS_Store
 .playwright-mcp/
 document 2/
+
+# 작업 중 생성된 검증 스크린샷 (임시)
+/restyle-*.jpeg
+/check-*.jpeg
+/new-*.jpeg
+/docs-grid-check.jpeg

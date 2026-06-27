@@ -14,3 +14,5 @@
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |------|----------|------|------|
 | 2026-06-27 | 초기 구성 | 전체 | 문서 허브 확장 하네스 신규 구축 |
+| 2026-06-27 | troubleshooting 3건 + 교훈 3건 기록 | document-hub-orchestrator/references/troubleshooting.md | 캐시 QA 함정·조항 번호·미리보기 일반화·생성기 파라미터화·5곳 동시 갱신 교훈 축적 |
+| 2026-06-27 | 진입점 완전성·캐시 버스팅 규칙 + 상시 진화 4단계 명문화 | qa-auditor.md, document-hub-orchestrator/SKILL.md, wizard-engine·site-sync SKILL, troubleshooting.md | 'write.html 일반 진입 시 내용증명만 노출' 결함(허브 진입점 누락) 재발 방지. 문제 발생 시마다 일반화→규칙화하는 진화 규칙 추가 |
