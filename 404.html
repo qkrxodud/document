@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>페이지를 찾을 수 없습니다 — 내용증명 작성 마법사</title>
+  <title>페이지를 찾을 수 없습니다 — 문서 작성 마법사</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316233b'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f3e9d5'>證</text></svg>">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 
@@ -14,38 +14,44 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html"><span class="seal">證</span>내용증명 마법사</a>
+      <a class="brand" href="index.html"><span class="seal">證</span>문서 작성 마법사</a>
       <nav class="header-nav">
-        <a href="about.html">소개</a>
-        <a href="contact.html">문의</a>
-        <a class="btn btn-primary btn-sm" href="write.html">지금 작성하기</a>
+        <a href="index.html#docs">문서 종류</a>
+        <a href="guides.html">작성법 가이드</a>
+        <a class="btn btn-primary btn-sm" href="write.html">작성 시작</a>
       </nav>
     </div>
   </header>
 
-  <main class="error-wrap">
-    <p class="error-code">404</p>
-    <h1>페이지를 찾을 수 없습니다</h1>
-    <p class="error-desc">주소가 잘못 입력되었거나, 페이지가 이동·삭제되었을 수 있습니다.<br>
-      아래 버튼으로 원하시는 곳으로 이동해 주세요.</p>
-    <div class="error-actions">
-      <a class="btn btn-primary btn-lg" href="index.html">홈으로 가기</a>
-      <a class="btn btn-ghost btn-lg" href="write.html">내용증명 작성하기</a>
+  <!-- 404 : 흩어진 문서 위 카드 -->
+  <section class="hero-stage">
+    <span class="float-doc" style="top:70px;left:50px;opacity:.5;--r:rotate(-12deg);transform:rotate(-12deg);animation-duration:9s;"></span>
+    <span class="float-doc" style="bottom:60px;left:-24px;opacity:.36;--r:rotate(9deg);transform:rotate(9deg);animation-duration:11s;animation-delay:.6s;"></span>
+    <span class="float-doc" style="top:80px;right:50px;opacity:.5;--r:rotate(11deg);transform:rotate(11deg);animation-duration:10s;animation-delay:.3s;"></span>
+    <span class="float-doc" style="bottom:50px;right:-22px;opacity:.36;--r:rotate(-9deg);transform:rotate(-9deg);animation-duration:12s;animation-delay:.9s;"></span>
+
+    <div class="focus-card" style="max-width:620px;text-align:center;padding:56px 40px 48px;">
+      <div style="font-family:var(--font-doc);font-weight:700;font-size:clamp(72px,12vw,110px);line-height:1;color:var(--accent);letter-spacing:.04em;margin-bottom:20px;">404</div>
+      <h1 style="font-family:var(--font-doc);font-weight:700;font-size:clamp(24px,3.6vw,30px);letter-spacing:-0.02em;color:var(--ink);margin:0 0 14px;">페이지를 찾을 수 없습니다</h1>
+      <p style="color:var(--ink-soft);line-height:1.8;margin:0 0 32px;">주소가 잘못 입력되었거나, 페이지가 이동·삭제되었을 수 있습니다.<br>아래 버튼으로 원하시는 곳으로 이동해 주세요.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-lg" href="index.html">홈으로 가기</a>
+        <a class="btn btn-ghost btn-lg" href="write.html">문서 작성하기</a>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mute);margin:28px 0 0;">찾으시는 페이지가 계속 보이지 않는다면 <a href="contact.html" style="color:var(--accent-deep);text-decoration:underline;">문의하기</a>로 알려주세요.</p>
     </div>
-    <p class="error-help">찾으시는 페이지가 계속 보이지 않는다면 <a href="contact.html">문의하기</a>로 알려주세요.</p>
-  </main>
+  </section>
 
   <footer class="site-footer">
     <div class="container">
       <nav class="footer-links">
-        <a href="about.html">서비스 소개</a>
+        <a href="guides.html">작성법 가이드</a>
+        <a href="index.html#mission">서비스 소개</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html">개인정보처리방침</a>
         <a href="contact.html">문의하기</a>
       </nav>
-      <div class="disclaimer"><b class="d-label">안내</b><span>본 서비스가 제공하는 문서는 <b>법률 자문이 아닌 참고용 양식</b>입니다.
-        구체적인 사안에 대한 법적 판단은 변호사 등 전문가와 상담하시기 바랍니다.</span></div>
-      <p style="margin-top:16px">© 2026 내용증명 작성 마법사 · 입력 데이터는 서버로 전송되지 않습니다.</p>
+      <p style="margin-top:16px">© 2026 문서 작성 마법사 · 입력 데이터는 서버로 전송되지 않습니다.</p>
     </div>
   </footer>
 
