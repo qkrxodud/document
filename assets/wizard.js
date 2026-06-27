@@ -61,9 +61,10 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  /* ---------- 사유별 템플릿 정의 ---------- */
-  // 각 템플릿: label(이름), emoji, sub(설명), subject(제목), fields(세부 입력), build(본문 생성)
-  var TEMPLATES = {
+  /* ---------- 내용증명 사유별 템플릿 정의 ---------- */
+  // 각 사유: label(이름), cat(분류), sub(설명), subject(제목), fields(세부 입력), build(본문 생성)
+  // 내용증명(naeyong) 문서 종류의 reasons로 등록된다. (DOC_TYPES 참조)
+  var NAEYONG_REASONS = {
     jeonse: {
       label: "전세보증금 반환",
       cat: "주거",
@@ -394,20 +395,47 @@
     { key: "receiverAddr", label: "주소", type: "text", required: true, placeholder: "수신인의 주소 (내용증명은 주소로 발송됩니다)", full: true }
   ];
 
+  /* ---------- 문서 종류 레지스트리 ---------- */
+  // 내용증명(naeyong)은 사유(reasons) 12종을 가진다.
+  // 신규 문서(차용증·합의서·위임장·사직서)는 layout과 함께 여기에 추가한다.
+  var DOC_TYPES = {
+    naeyong: {
+      label: "내용증명",
+      layout: "naeyong",
+      reasons: NAEYONG_REASONS
+    }
+  };
+
+  /* ---------- 단계 흐름 정의 (layout별) ---------- */
+  // 각 흐름은 단계 id 배열. render()가 id로 분기한다.
+  var FLOWS = {
+    naeyong: [
+      { id: "reason", label: "사유 선택" },
+      { id: "sender", label: "보내는 분" },
+      { id: "receiver", label: "받는 분" },
+      { id: "detail", label: "세부 내용" },
+      { id: "preview", label: "미리보기" }
+    ]
+    // agreement / delegation / simple 흐름은 신규 문서 추가 시 정의
+  };
+
   /* ---------- 상태 ---------- */
   var state = {
-    step: 0,           // 0: 사유, 1: 발신인, 2: 수신인, 3: 세부 내용, 4: 미리보기
-    caseKey: null,
+    docKey: "naeyong", // 문서 종류
+    caseKey: null,     // 내용증명 사유 (naeyong 전용)
+    step: 0,
     data: {}
   };
 
-  var STEP_META = [
-    { label: "사유 선택" },
-    { label: "보내는 분" },
-    { label: "받는 분" },
-    { label: "세부 내용" },
-    { label: "미리보기" }
-  ];
+  /* ---------- 현재 문서/흐름/템플릿 해석 ---------- */
+  function currentDoc() { return DOC_TYPES[state.docKey]; }
+  function currentFlow() { return FLOWS[currentDoc().layout]; }
+  function currentReason() { return currentDoc().reasons[state.caseKey]; }
+  // 본문 생성·제목의 출처: 내용증명은 사유, 그 외 문서는 문서 정의 자체
+  function activeTemplate() {
+    var doc = currentDoc();
+    return doc.layout === "naeyong" ? currentReason() : doc;
+  }
 
   var $panel = document.getElementById("wizardPanel");
   var $progress = document.getElementById("progress");
@@ -415,13 +443,14 @@
 
   /* ---------- 진행 표시 렌더 ---------- */
   function renderProgress() {
+    var flow = currentFlow();
     var html = "";
-    for (var i = 0; i < STEP_META.length; i++) {
+    for (var i = 0; i < flow.length; i++) {
       var cls = i < state.step ? "done" : i === state.step ? "active" : "";
       html += '<div class="p-step ' + cls + '">' +
         '<span class="p-dot">' + (i < state.step ? "✓" : i + 1) + "</span>" +
-        '<span class="p-label">' + STEP_META[i].label + "</span></div>";
-      if (i < STEP_META.length - 1) html += '<div class="p-bar"></div>';
+        '<span class="p-label">' + flow[i].label + "</span></div>";
+      if (i < flow.length - 1) html += '<div class="p-bar"></div>';
     }
     $progress.innerHTML = html;
   }
@@ -505,12 +534,13 @@
   function render() {
     renderProgress();
     window.scrollTo({ top: 0 });
-    switch (state.step) {
-      case 0: return renderStepCase();
-      case 1: return renderStepParty("보내는 분(발신인) 정보", "작성하시는 분의 정보입니다. 문서 상단과 서명란에 들어갑니다.", SENDER_FIELDS);
-      case 2: return renderStepParty("받는 분(수신인) 정보", "내용증명을 받을 상대방의 정보입니다. 주소가 정확해야 우편이 도달합니다.", RECEIVER_FIELDS);
-      case 3: return renderStepDetail();
-      case 4: return renderStepPreview();
+    var stepId = currentFlow()[state.step].id;
+    switch (stepId) {
+      case "reason": return renderStepReason();
+      case "sender": return renderStepParty("보내는 분(발신인) 정보", "작성하시는 분의 정보입니다. 문서 상단과 서명란에 들어갑니다.", SENDER_FIELDS);
+      case "receiver": return renderStepParty("받는 분(수신인) 정보", "내용증명을 받을 상대방의 정보입니다. 주소가 정확해야 우편이 도달합니다.", RECEIVER_FIELDS);
+      case "detail": return renderStepDetail();
+      case "preview": return renderStepPreview();
     }
   }
 
@@ -532,13 +562,14 @@
     if (next) next.addEventListener("click", onNext);
   }
 
-  // 0단계: 사유 선택
-  function renderStepCase() {
+  // reason 단계: 내용증명 사유 선택
+  function renderStepReason() {
+    var reasons = currentDoc().reasons;
     var html = "<h2>어떤 일로 내용증명을 보내시나요?</h2>";
     html += '<p class="panel-desc">상황에 맞는 사유를 선택하면 그에 맞는 질문과 문구로 문서를 만들어 드립니다.</p>';
     html += '<div class="case-select">';
-    Object.keys(TEMPLATES).forEach(function (key) {
-      var t = TEMPLATES[key];
+    Object.keys(reasons).forEach(function (key) {
+      var t = reasons[key];
       html += '<button class="case-option' + (state.caseKey === key ? " selected" : "") + '" data-case="' + key + '">' +
         '<span class="cat">' + t.cat + "</span>" +
         "<span>" + t.label + "<small>" + t.sub + "</small></span></button>";
@@ -560,7 +591,7 @@
         showToast("사유를 먼저 선택해 주세요");
         return;
       }
-      state.step = 1;
+      state.step++;
       render();
     });
   }
@@ -584,7 +615,7 @@
 
   // 3단계: 사유별 세부 내용
   function renderStepDetail() {
-    var t = TEMPLATES[state.caseKey];
+    var t = activeTemplate();
     var html = "<h2>" + t.label + " — 세부 내용</h2>";
     html += '<p class="panel-desc">아래 내용을 바탕으로 본문이 자동으로 작성됩니다. 날짜와 금액은 정확하게 입력해 주세요.</p>';
     html += '<div class="form-grid">';
@@ -595,14 +626,30 @@
     bindFieldEvents();
     bindNav(function () {
       if (!validate(t.fields)) return;
-      state.step = 4;
+      state.step++;
       render();
     });
   }
 
-  /* ---------- 문서 생성 ---------- */
+  /* ---------- 문서 생성 (layout별 분기) ---------- */
   function buildDocHtml() {
-    var t = TEMPLATES[state.caseKey];
+    switch (currentDoc().layout) {
+      case "naeyong": return buildNaeyongHtml();
+      // agreement / delegation / simple 렌더는 신규 문서 추가 시 구현
+      default: return buildNaeyongHtml();
+    }
+  }
+
+  function buildDocText() {
+    switch (currentDoc().layout) {
+      case "naeyong": return buildNaeyongText();
+      default: return buildNaeyongText();
+    }
+  }
+
+  /* 내용증명(naeyong) HTML 렌더 */
+  function buildNaeyongHtml() {
+    var t = activeTemplate();
     var d = state.data;
     var paragraphs = t.build(d);
 
@@ -631,8 +678,9 @@
     return html;
   }
 
-  function buildDocText() {
-    var t = TEMPLATES[state.caseKey];
+  /* 내용증명(naeyong) 텍스트 렌더 */
+  function buildNaeyongText() {
+    var t = activeTemplate();
     var d = state.data;
     var lines = [];
     lines.push("내 용 증 명");
@@ -701,7 +749,7 @@
       var blob = new Blob([buildDocText()], { type: "text/plain;charset=utf-8" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "내용증명_" + (TEMPLATES[state.caseKey].label) + ".txt";
+      a.download = currentDoc().label + "_" + activeTemplate().label + ".txt";
       a.click();
       URL.revokeObjectURL(a.href);
     });
@@ -719,9 +767,17 @@
   }
 
   /* ---------- 시작 ---------- */
-  // URL 해시로 사유 사전 선택 지원 (예: write.html#jeonse)
+  // URL 쿼리로 문서 종류 사전 선택 지원 (예: write.html?doc=chayong)
+  var docParam = (location.search.match(/[?&]doc=([^&]+)/) || [])[1];
+  if (docParam) docParam = decodeURIComponent(docParam);
+  if (docParam && DOC_TYPES[docParam]) state.docKey = docParam;
+
+  // URL 해시로 내용증명 사유 사전 선택 지원 (예: write.html#jeonse)
   var hashCase = location.hash.replace("#", "");
-  if (TEMPLATES[hashCase]) state.caseKey = hashCase;
+  if (DOC_TYPES.naeyong.reasons[hashCase]) {
+    state.docKey = "naeyong";
+    state.caseKey = hashCase;
+  }
 
   render();
 })();
