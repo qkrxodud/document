@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>문서 작성하기 — 문서 작성 마법사</title>
-  <meta name="description" content="내용증명·차용증·합의서·위임장·사직서 등 필요한 문서를 골라 질문에 답하면 자동으로 완성됩니다. 입력 내용은 서버로 전송되지 않습니다.">
+  <title>문서 작성하기 — 내용증명·차용증·합의서·위임장·사직서 무료 작성 | 문서 작성 마법사</title>
+  <meta name="description" content="내용증명·차용증·합의서·위임장·사직서 등 필요한 문서를 골라 질문에 답하면 자동으로 완성됩니다. 가입 없이 무료, 입력 내용은 서버로 전송되지 않습니다.">
+  <meta name="keywords" content="내용증명 작성, 차용증 작성, 합의서 작성, 위임장 양식, 사직서 양식, 무료 문서 작성">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="문서 작성하기 — 내용증명·차용증·합의서·위임장·사직서 무료 작성">
+  <meta property="og:description" content="필요한 문서를 골라 질문에 답하면 격식을 갖춰 완성됩니다. 가입 없이 무료, 입력 내용은 서버로 전송되지 않습니다.">
+  <meta property="og:url" content="https://naeyong.co.kr/write.html">
+  <meta property="og:site_name" content="문서 작성 마법사">
+  <meta property="og:locale" content="ko_KR">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316233b'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f3e9d5'>證</text></svg>">
   <link rel="stylesheet" href="assets/style.css?v=5">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7898078056285143"
@@ -19,6 +26,8 @@
     <div class="container">
       <a class="brand" href="index.html"><span class="seal">證</span>문서 작성 마법사</a>
       <nav class="header-nav">
+        <a href="index.html#docs">문서 종류</a>
+        <a href="guides.html">작성법 가이드</a>
         <a class="btn btn-ghost btn-sm" href="index.html">처음으로</a>
       </nav>
     </div>
@@ -28,6 +37,158 @@
     <div class="progress" id="progress"></div>
     <div class="panel" id="wizardPanel"></div>
   </main>
+
+  <!-- 정적 안내 콘텐츠 : 마법사 아래에 항상 노출(도구 설명·문서 목록·작동 방식·FAQ) -->
+  <section class="section" id="about-tool">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">문서 작성하기</span>
+        <h2>질문에 답하면, 격식 있는 문서가 완성됩니다</h2>
+        <p>위 마법사에서 문서 종류와 상황을 고르고 빈칸을 채우면, 상황에 맞는 법적 표현과 관련 법조문이 자동으로 들어간 문서가 만들어집니다. 완성된 문서는 PDF로 저장·인쇄하거나 전문을 복사할 수 있고, 내용증명은 인터넷우체국에 붙여넣어 바로 발송할 수 있습니다. 회원가입도 결제도 필요 없으며, 입력 내용은 서버로 전송되지 않고 여러분의 브라우저 안에서만 처리됩니다.</p>
+      </div>
+
+      <div class="check-list" style="max-width:640px;margin:0 auto 8px;">
+        <div class="ck"><i>✓</i><span>가입·결제 없이 무료로, 몇 분이면 한 통이 완성됩니다</span></div>
+        <div class="ck"><i>✓</i><span>상황별 법조문과 실무 문구가 자동으로 삽입됩니다</span></div>
+        <div class="ck"><i>✓</i><span>입력 내용은 어디에도 저장·전송되지 않습니다</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 지원 문서 목록 -->
+  <section class="section tint" id="doc-list">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Documents</span>
+        <h2>어떤 문서를 만들 수 있나요?</h2>
+        <p>현재 7종의 문서를 지원합니다. 각 문서의 배경과 예시 문구가 궁금하다면 작성법 가이드를 함께 읽어보세요.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="card case-card" href="write.html">
+          <span class="chip">내용증명</span>
+          <h3>내용증명</h3>
+          <p>전세보증금 반환, 중고거래 사기, 빌려준 돈 청구, 임금체불, 계약 해지 등 12가지 사유. 보낸 사실과 날짜를 우체국이 공적으로 증명합니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=chayong">
+          <span class="chip">금전</span>
+          <h3>차용증</h3>
+          <p>돈을 빌려주거나 갚기로 약속할 때. 원금·이자·변제기·지연손해금을 명확히 남기는 증서입니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=jibul">
+          <span class="chip">금전</span>
+          <h3>지불각서</h3>
+          <p>갚아야 할 돈의 지급을 약속할 때. 금액·지급 기한을 확약하고 단독으로 서명합니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=hapui">
+          <span class="chip">분쟁</span>
+          <h3>합의서</h3>
+          <p>교통사고·금전 분쟁을 마무리할 때. 합의금·부제소 특약·비밀유지 조항을 담습니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=wuiim">
+          <span class="chip">위임</span>
+          <h3>위임장</h3>
+          <p>부동산·관공서 일을 대신 맡길 때. 위임 범위와 권한을 분명히 적습니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=sajik">
+          <span class="chip">직장</span>
+          <h3>사직서</h3>
+          <p>퇴사 의사를 격식 있게 전할 때. 사직일·사유·인수인계를 정리해 제출합니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="write.html?doc=geunro">
+          <span class="chip">직장</span>
+          <h3>표준근로계약서</h3>
+          <p>근로조건을 서면으로 정할 때. 근로기준법이 요구하는 항목을 갖춰 작성합니다.</p>
+          <span class="go">작성하기 →</span>
+        </a>
+        <a class="card case-card" href="guides.html" style="display:flex;flex-direction:column;justify-content:center;">
+          <span class="chip">가이드</span>
+          <h3>작성법 가이드 →</h3>
+          <p>차용증 쓰는 법, 합의서 주의점, 위임장 양식, 사직서 제출 방법 등 문서별 작성 가이드를 읽어보세요.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 작동 방식 -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>작성부터 발송까지 4단계</h2>
+      </div>
+      <div class="grid grid-2" style="max-width:820px;margin:0 auto;">
+        <div class="card">
+          <h3>1. 상황 선택</h3>
+          <p>내 경우에 맞는 문서와 상황을 고릅니다. 예를 들어 내용증명이라면 전세보증금 반환, 대여금 청구 등 12가지 상황 중에서 선택합니다.</p>
+        </div>
+        <div class="card">
+          <h3>2. 정보 입력</h3>
+          <p>이름·주소·금액·날짜 등 필요한 항목만 순서대로 물어봅니다. 어려운 법률 용어는 몰라도 됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>3. 본문 자동 생성</h3>
+          <p>입력한 내용에 맞는 법적 표현과 관련 법조문이 채워져 격식을 갖춘 본문이 완성됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>4. 저장 · 발송</h3>
+          <p>PDF로 저장·인쇄하거나 전문을 복사합니다. 내용증명은 인터넷우체국에 붙여넣어 바로 보낼 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section tint" id="write-faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>작성 전 자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>입력한 내용이 저장되나요?</summary>
+          <div class="faq-body">아니요. 이 페이지는 서버가 없는 정적 웹페이지이며, 입력한 이름·주소·금액·사건 내용은 브라우저 안에서만 처리됩니다. 어디로도 전송·저장되지 않고, 페이지를 닫으면 사라집니다.</div>
+        </details>
+        <details>
+          <summary>작성 도중에 나갔다 오면 내용이 남아 있나요?</summary>
+          <div class="faq-body">입력 내용을 서버에 저장하지 않기 때문에, 페이지를 완전히 닫으면 입력한 값은 유지되지 않습니다. 한 번에 끝까지 작성하시길 권합니다. 완성한 문서는 반드시 PDF로 저장하거나 전문을 복사해 두세요.</div>
+        </details>
+        <details>
+          <summary>완성한 문서는 법적 효력이 있나요?</summary>
+          <div class="faq-body">실무에서 통용되는 격식과 관련 법조문을 갖춘 참고용 양식입니다. 다만 법률 자문은 아니므로, 금액이 크거나 사실관계가 복잡한 사안은 <a href="contact.html">전문가 상담</a>을 함께 고려하세요.</div>
+        </details>
+        <details>
+          <summary>작성법을 더 자세히 알고 싶어요.</summary>
+          <div class="faq-body">문서별 배경 지식, 꼭 들어가야 할 내용, 예시 문구는 <a href="guides.html">작성법 가이드</a>에 정리해 두었습니다. 가이드를 읽고 작성하면 훨씬 수월합니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 관련 가이드 -->
+  <section class="section" id="write-guides">
+    <div class="container" style="max-width:820px;">
+      <div class="section-head">
+        <span class="eyebrow">Guides</span>
+        <h2>작성법 가이드</h2>
+        <p>문서를 쓰기 전에 읽어두면 좋은 상황별 가이드입니다.</p>
+      </div>
+      <div class="related-guides">
+        <a href="guide-jeonse.html"><span class="rg-cat">주거</span><span class="rg-title">전세보증금 반환 내용증명</span></a>
+        <a href="guide-loan.html"><span class="rg-cat">금전</span><span class="rg-title">빌려준 돈 받기 내용증명</span></a>
+        <a href="guide-chayong.html"><span class="rg-cat">금전</span><span class="rg-title">차용증 쓰는 법</span></a>
+        <a href="guide-hapui.html"><span class="rg-cat">분쟁</span><span class="rg-title">합의서 작성법</span></a>
+        <a href="guide-wuiim.html"><span class="rg-cat">위임</span><span class="rg-title">위임장 작성법</span></a>
+        <a href="guide-sajik.html"><span class="rg-cat">직장</span><span class="rg-title">사직서 작성·제출법</span></a>
+      </div>
+    </div>
+  </section>
 
   <div class="toast" id="toast"></div>
 
